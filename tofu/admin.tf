@@ -29,6 +29,7 @@ resource "proxmox_virtual_environment_vm" "debian12_template" {
 }
 
 resource "proxmox_virtual_environment_file" "admin_ci_snippet" {
+  node_name    = var.pve_node
   content_type = "snippets"
   datastore_id = "local"
   source_raw {
@@ -89,25 +90,8 @@ resource "proxmox_virtual_environment_vm" "admin" {
     firewall = false
   }
 
-  initialization {
-    datastore_id      = "local"
-    user_data_file_id = proxmox_virtual_environment_file.admin_ci_snippet.id
-    ip_config {
-      ipv4 {
-        dhcp = true
-      }
-    }
-    ip_config {
-      ipv4 {
-        address = "172.16.32.5/24"
-        gateway = "172.16.32.1"
-      }
-    }
-  }
-
-  firewall_enabled = true
-  started          = true
-  on_boot          = true
+  started = true
+  on_boot = true
 
   operating_system {
     type = "l26"

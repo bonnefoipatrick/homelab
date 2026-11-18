@@ -35,8 +35,8 @@ resource "proxmox_virtual_environment_vm" "truenas" {
   }
 
   cdrom {
-    datastore_id = "local"
-    file_id      = proxmox_virtual_environment_download_file.truenas_iso.id
+    file_id   = proxmox_virtual_environment_download_file.truenas_iso.id
+    interface = "ide0"
   }
 
   network_device {
@@ -48,12 +48,11 @@ resource "proxmox_virtual_environment_vm" "truenas" {
   bios = "ovmf"
   efi_disk {
     datastore_id = var.storage
-    size         = 512
+    type         = "4m"
   }
 
-  firewall_enabled = true
-  started          = true
-  on_boot          = true
+  started = true
+  on_boot = true
 
   operating_system {
     type = "l26"
