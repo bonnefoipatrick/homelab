@@ -39,7 +39,7 @@ data "talos_machine_configuration" "controlplane" {
   cluster_name     = local.cluster_name
   cluster_endpoint = local.cluster_endpoint
   machine_type     = "controlplane"
-  cluster_secrets  = talos_machine_secrets.this.cluster_secrets
+  machine_secrets = talos_machine_secrets.this.machine_secrets
   talos_version    = var.talos_version # <- épinglage du contrat v1alpha1
   kubernetes_version = "1.33.2"
 
@@ -65,7 +65,7 @@ data "talos_machine_configuration" "worker" {
   cluster_name     = local.cluster_name
   cluster_endpoint = local.cluster_endpoint
   machine_type     = "worker"
-  cluster_secrets  = talos_machine_secrets.this.cluster_secrets
+  machine_secrets = talos_machine_secrets.this.machine_secrets
   talos_version    = var.talos_version # <- épinglage du contrat v1alpha1
   kubernetes_version = "1.33.2"
 
