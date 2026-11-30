@@ -87,7 +87,7 @@ resource "talos_machine_configuration_apply" "talos" {
   node                 = each.value.ip
   endpoint             = local.cluster_endpoint
 
-  machine_configuration = (
+  machine_configuration_input = (
     each.value.type == "controlplane"
     ? data.talos_machine_configuration.controlplane.machine_configuration
     : data.talos_machine_configuration.worker.machine_configuration
