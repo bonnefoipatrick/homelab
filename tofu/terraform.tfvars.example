@@ -1,5 +1,5 @@
 # Copier ce fichier vers terraform.tfvars puis renseigner les valeurs.
-# terraform.tfvars ne doit JAMAIS être commité (ajouter .gitignore).
+# terraform.tfvars ne doit JAMAIS être commité (voir .gitignore).
 
 # URL de l'API Proxmox
 pve_endpoint = "https://192.168.88.10:8006/"
@@ -24,3 +24,9 @@ admin_ssh_keys = [
 
 # Nom du bridge LAN existant (ne pas créer, il est déjà branché au réseau local)
 lan_bridge = "vmbr0"
+
+# PREREQUIS : le provider bpg/proxmox utilise SSH vers le nœud PVE (user root).
+# Sur la machine qui lance tofu :
+#   ssh-keygen -t ed25519          # si pas encore de clé
+#   ssh-copy-id root@192.168.88.10
+#   ssh-add ~/.ssh/id_ed25519      # charger la clé dans l'agent avant tofu apply
