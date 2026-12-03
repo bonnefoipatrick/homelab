@@ -1,0 +1,24 @@
+# helm repo add traefik https://helm.traefik.io/traefik
+# helm install traefik traefik/traefik -n kube-system -f traefik-values.yaml
+service:
+  type: LoadBalancer   # l'IP vient automatiquement du CiliumLoadBalancerIPPool
+
+ports:
+  web:
+    port: 80
+  websecure:
+    port: 443
+    tls:
+      enabled: true
+
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+
+deployment:
+  replicas: 1   # passer a 2+ quand le cluster sera stable
+
+# Dashboard : accessible en local uniquement, activer via ingress route + auth
+ingressRoute:
+  dashboard:
+    enabled: false

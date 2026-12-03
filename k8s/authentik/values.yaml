@@ -1,0 +1,19 @@
+# values skeleton pour le chart authentik
+authentik:
+  secret_key: "CHANGE_ME_GENERATE_A_LONG_RANDOM"
+  postgresql:
+    password: "CHANGE_ME"
+  log_level: info
+
+postgresql:
+  enabled: true
+  primary:
+    persistence:
+      storageClass: truenas-nfs
+      size: 5Gi
+
+redis:
+  enabled: true
+
+ingress:
+  enabled: false   # on utilisera une IngressRoute Traefik plutot qu'un Ingress classique

@@ -1,0 +1,33 @@
+# CSI TrueNAS : democratic-csi, driver nfs-client
+# helm repo add democratic-csi https://democratic-csi.github.io/charts/
+# helm install truenas-csi democratic-csi/democratic-csi -n kube-system -f truenas-csi-values.yaml
+csiDriver:
+  name: org.democratic-csi.nfs
+  storageClassName: truenas-nfs
+  volumeBindingMode: Immediate
+  allowVolumeExpansion: true
+
+driver: freenas-api-nfs
+
+httpConnection:
+  protocol: http
+  host: 192.168.88.XX        # IP de TrueNAS sur le LAN
+  port: 80
+  apiKey: <TRUENAS_API_KEY>  # TrueNAS : System > API Keys
+  allowInsecure: true
+
+zfs:
+  datasetParentName: tank/k8s/vols   # dataset ZFS dedie, cree sur TrueNAS
+  datasetEnableQuotas: true
+  datasetEnableReservation: false
+  datasetPermissionsMode: "0777"
+
+nfs:
+  shareHost: 192.168.88.XX
+  shareAlldirs: false
+
+storageClasses:
+  - name: truenas-nfs
+    defaultClass: true
+    reclaimPolicy: Delete
+    allowVolumeExpansion: true
