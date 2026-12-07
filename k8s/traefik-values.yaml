@@ -1,7 +1,10 @@
 # helm repo add traefik https://helm.traefik.io/traefik
 # helm install traefik traefik/traefik -n kube-system -f traefik-values.yaml
 service:
-  type: LoadBalancer   # l'IP vient automatiquement du CiliumLoadBalancerIPPool
+  web:
+    type: LoadBalancer
+  websecure:
+    type: LoadBalancer   # l'IP vient automatiquement du CiliumLoadBalancerIPPool
 
 ports:
   web:
